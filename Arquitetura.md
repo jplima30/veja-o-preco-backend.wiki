@@ -12,9 +12,26 @@ O sistema opera em três camadas:
 
 ## 2. Banco de Dados (Firestore)
 
-- `/produtos`: Dados mestres (Nome, Marca, Categoria).
-- `/ofertas`: Histórico de preços vinculado a supermercados.
-- `/supermercados`: Cadastro das unidades e localizações.
+A modelagem separa produtos de ofertas para permitir um histórico de preços e evitar duplicidade.
+
+### 📂 Coleção `/produtos` (Catálogo)
+- `nome`: String normalizada (Ex: "Arroz Tio Urbano").
+- `marca`: String.
+- `unidade`: String (Ex: "5kg").
+- `categoria`: String (Ex: "Mercearia").
+- `imagem_url`: String.
+
+### 📂 Coleção `/ofertas` (Dinâmica)
+- `produto_id`: Referência ao produto.
+- `preco`: Number (Ex: 24.90).
+- `loja`: Nome do supermercado.
+- `validade`: Data da oferta.
+- `expira_em`: TTL automático (7 dias por padrão).
+
+### 📂 Coleção `/supermercados`
+- `nome`: Nome da unidade.
+- `rede`: Grupo empresarial.
+- `tipo_extracao`: Metodologia (IA vs API).
 
 ## 3. Deduplicação
 
