@@ -1,6 +1,10 @@
-### 📖 Documentação
+### 🏗️ Arquitetura e Visão
 - **[[Home]]**
 - **[[Arquitetura]]**
+- **[[Arquitetura-Firestore]]**
+- **[[Explicação-Técnica]]**
+
+### 💻 Desenvolvimento
 - **[[Contrato-de-Dados]]**
 - **[[Operacao-Local]]**
 - **[[Supermercados]]**

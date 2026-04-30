@@ -1,10 +1,24 @@
 # 🛒 Bem-vindo à Wiki do Veja o Preço
-Este portal centraliza toda a documentação técnica, decisões de arquitetura e guias de operação do ecossistema **Veja o Preço**.
-## 🎯 Objetivo do Projeto
-Monitorar e centralizar ofertas de supermercados em Belém e Ananindeua, utilizando Inteligência Artificial para extrair dados de fontes complexas como redes sociais e PDFs.
-## 🧭 Navegação Rápida
-- **[Arquitetura do Sistema](Arquitetura)**: Entenda como o backend e a I.A. funcionam.
-- **[Guia de Operação Local](Operacao-Local)**: Manual para rodar os robôs e a triagem.
-- **[Supermercados](Supermercados)**: Detalhamento técnico de cada rede integrada.
+
+Este portal é o "Cérebro" do projeto. Aqui você encontra desde a fundamentação teórica até os comandos práticos para operar o sistema.
+
 ---
-*Documentação iniciada em Abril de 2026.*
+
+## 🏗️ Fundamentos e Arquitetura
+- **[[Arquitetura]]**: Visão geral do ecossistema e histórico de sessões.
+- **[[Arquitetura-Firestore]]**: Modelagem do banco de dados e estratégias de persistência.
+- **[[Explicação-Técnica]]**: Como os robôs e as I.A.s trabalham em harmonia.
+
+## 💻 Guia do Desenvolvedor
+- **[[Contrato-de-Dados]]**: O formato JSON obrigatório para integração com o App iOS.
+- **[[Operacao-Local]]**: Comandos "Copy & Paste" para rodar o robô e a triagem.
+- **[[Supermercados]]**: Mapeamento das redes e métodos de extração.
+
+## 📊 Status do Projeto
+- **[[Checklist-de-Implementacao]]**: Acompanhe o progresso em tempo real (Fases 1 a 7).
+
+---
+> [!TIP]
+> O backend está atualmente na **Fase 5+ (Estável)**, operando com modelos **Gemini 3.1** e **Blindagem de Categorias**.
+
+*Última atualização: 30/04/2026*
