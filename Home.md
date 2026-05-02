@@ -19,6 +19,6 @@ Este portal é o "Cérebro" do projeto. Aqui você encontra desde a fundamentaç
 
 ---
 > [!TIP]
-> O backend está atualmente na **Fase 5+ (Estável)**, operando com modelos **Gemini 3.1** e **Blindagem de Categorias**.
+> O backend está atualmente na **Fase 5+ (Estável)**, operando com modelos **Gemini 3.1**, **WriteBatch (Firestore)** e **Blindagem de Categorias**.
 
-*Última atualização: 30/04/2026*
+*Última atualização: 02/05/2026*

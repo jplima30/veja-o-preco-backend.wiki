@@ -51,6 +51,7 @@ A separação entre Produto e Oferta é a decisão mais importante dessa fase. E
 ```
 
 > **Regra de Ouro**: Uma oferta tem uma **vida útil**. Após a validade, ela some da vitrine mas fica no histórico.
+> **Otimização de Performance**: Utilizamos `WriteBatch` do Firestore para realizar até 500 gravações em uma única operação, reduzindo custos e tempo de resposta.
 
 ---
 
@@ -139,5 +140,3 @@ Que retornará uma lista já formatada com produto + imagem + preço + validade,
 | Cloud Scheduler | 3 jobs gratuitos | 2 jobs usados ✅ |
 
 > **Conclusão**: O projeto se mantém **100% dentro do tier gratuito** durante a fase inicial e tem espaço para escalar para dezenas de supermercados antes de gerar qualquer custo.
-
-
