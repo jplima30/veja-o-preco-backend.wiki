@@ -79,7 +79,26 @@ Sábados (após as 12:00h) ou Domingos, na primeira vez que o script for executa
 
 ---
 
-## ⏰ 5. Agendamento (macOS LaunchAgent)
+## 🔑 5. Gerenciamento de Login (Playwright)
+
+O robô utiliza um perfil persistente (`scripts/playwright_profile`) para manter o login do Instagram salvo.
+
+**Regra de Ouro**: O Playwright não permite que duas instâncias abram o mesmo perfil simultaneamente. Se o robô rodar enquanto o perfil estiver "trancado" (ex: você deixou uma janela aberta), ele acionará um **Modo de Emergência (Fallback)**, abrindo um navegador temporário e em branco. Qualquer login feito nesse modo temporário **não será salvo**.
+
+### Como renovar o login corretamente:
+Nunca tente abrir o Chromium da pasta manualmente com dois cliques. Sempre use o script dedicado:
+
+```bash
+/Users/jplima/Documents/veja-o-preco-backend/venv_triagem/bin/python3 /Users/jplima/Documents/veja-o-preco-backend/scripts/logar_instagram.py
+```
+
+*(Ou, dentro do venv: `python3 scripts/logar_instagram.py`)*
+
+Esse script possui os mesmos escudos Anti-Bot (Stealth) do robô principal, impedindo bloqueios do Google. Após fazer o login no feed do Instagram, volte ao terminal e pressione ENTER para salvar definitivamente.
+
+---
+
+## ⏰ 6. Agendamento (macOS LaunchAgent)
 
 O robô roda sozinho às **10:00** e **14:00** (Seg-Sáb).
 Para verificar o status:
