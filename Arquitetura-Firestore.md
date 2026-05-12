@@ -130,6 +130,15 @@ Que retornará uma lista já formatada com produto + imagem + preço + validade,
 
 ---
 
+## 🔒 Segurança (Firestore Rules)
+
+Para proteger o banco de dados contra acessos não autorizados e evitar custos desnecessários causados por ataques (Modo Teste do Firebase aberto), as regras do Firestore foram rigorosamente configuradas:
+
+1. **Acesso Público**: É permitida **apenas a leitura** (read) para as coleções utilizadas pelo App iOS: `/ofertas` e `/produtos`.
+2. **Restrição de Escrita**: Ninguém na internet pode realizar gravações ou modificações (write) em nenhuma coleção. As escritas são feitas exclusivamente pelas nossas **Cloud Functions**, que possuem permissão total por rodarem com o `firebase-admin` (Admin SDK), sobrepondo-se às regras de segurança de clientes.
+
+---
+
 ## 📊 Projeção de Custo (Plano Blaze - Free Tier)
 
 | Recurso Firebase | Limite Gratuito | Estimativa do Projeto |
