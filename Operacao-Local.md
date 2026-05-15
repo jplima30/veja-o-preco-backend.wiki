@@ -81,7 +81,7 @@ Sábados (após as 12:00h) ou Domingos, na primeira vez que o script for executa
 
 ## 🔑 5. Gerenciamento de Login (Playwright)
 
-O robô utiliza um perfil persistente (`scripts/playwright_profile`) para manter o login do Instagram salvo.
+O robô utiliza um perfil persistente (`scripts/playwright_profile`) para manter o login do Instagram salvo. A navegação atual utiliza um perfil natural **sem stealth**, com um User-Agent moderno para evitar loops de bloqueio do Instagram.
 
 **Regra de Ouro**: O Playwright não permite que duas instâncias abram o mesmo perfil simultaneamente. Se o robô rodar enquanto o perfil estiver "trancado" (ex: você deixou uma janela aberta), ele acionará um **Modo de Emergência (Fallback)**, abrindo um navegador temporário e em branco. Qualquer login feito nesse modo temporário **não será salvo**.
 
@@ -94,7 +94,15 @@ Nunca tente abrir o Chromium da pasta manualmente com dois cliques. Sempre use o
 
 *(Ou, dentro do venv: `python3 scripts/logar_instagram.py`)*
 
-Esse script possui os mesmos escudos Anti-Bot (Stealth) do robô principal, impedindo bloqueios do Google. Após fazer o login no feed do Instagram, volte ao terminal e pressione ENTER para salvar definitivamente.
+Após fazer o login no feed do Instagram, volte ao terminal e pressione ENTER para salvar o perfil definitivamente.
+
+### Troubleshooting: Instagram bloqueado (ERR_TOO_MANY_REDIRECTS / Desafios)
+Se o robô entrar em um loop de recargas no Instagram ou pedir desafios constantes (como verificação de SMS), significa que o Instagram bloqueou os cookies ou a conta.
+A solução imediata é purgar o perfil atual e logar com uma conta nova (ou refazer o login limpo):
+
+```bash
+rm -rf scripts/playwright_profile && venv_triagem/bin/python3 scripts/logar_instagram.py
+```
 
 ---
 
