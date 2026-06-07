@@ -100,6 +100,20 @@
 
 ---
 
+## Manutenção — Junho 2026 (Sessão 20)
+
+### Resolução de Faturamento e Deploy de Emergência
+- [x] Diagnosticar causa raiz dos erros 503/403 nas Cloud Functions (faturamento suspenso)
+- [x] Confirmar que custos são 100% API Gemini (~R$6,78/mês), Cloud Functions = R$0
+- [x] Migrar `gemini-3.1-flash-image-preview` → `gemini-3.1-flash-image` em `buscar_encarte_assai`
+- [x] Migrar `gemini-3.1-flash-image-preview` → `gemini-3.1-flash-image` em `extrair_dados_imagem`
+- [x] Validar que nenhuma outra função usa o modelo depreciado (grep confirmado)
+- [x] Reestabelecer faturamento Firebase (débito de R$13,57 pago)
+- [x] Deploy completo com sucesso — 11 funções atualizadas na nuvem
+- [x] Atualizar Firebase CLI: `15.17.0` → `15.19.1`
+
+---
+
 ## Fase 6 — App iOS (SwiftUI) 🔒 *(futura)*
 
 - [ ] Conectar App ao endpoint `get_ofertas_do_dia`
@@ -117,4 +131,4 @@
 
 ---
 
-*Última atualização: 30/04/2026 — Backend blindado com Whitelist e Modelos Gemini 3.1 (Fase 5+ Concluída)*
+*Última atualização: 07/06/2026 — Manutenção Sessão 20: Migração de Modelos Gemini, Faturamento Reestabelecido e Deploy Completo das 11 Funções.*

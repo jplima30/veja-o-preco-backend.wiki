@@ -205,4 +205,46 @@ Este documento descreve a evolução da arquitetura, decisões técnicas e o est
 
 ---
 
-*Última atualização: 20/05/2026 — Sessão 19: Agendamento Nativo MacOS, Logs e Atualização de Modelos Gemini.*
+---
+
+**Sessão 20 (Migração de Modelos e Resolução de Faturamento)**
+
+**Data:** 07 de Junho de 2026
+**Objetivo:** Resolver interrupção do serviço por faturamento Firebase suspenso, migrar modelo Gemini depreciado e atualizar Firebase CLI.
+
+**Contexto:**
+O sistema estava retornando erros `503` nas Cloud Functions e `403 Forbidden` no Secret Manager. A causa raiz foi identificada como a suspensão do faturamento Firebase por débito em aberto de **R$13,57** (custos de API Gemini de Abril e Maio de 2026). O erro exato:
+```
+Error: Failed to validate secret versions: GEMINI_API_KEY
+HTTP 403 — This API method requires billing to be enabled.
+```
+
+**Resultados:**
+1. **Diagnóstico de Custo Confirmado:** 100% dos custos são da API Gemini (extração visual). Cloud Functions = R$0 (coberto pelo free tier do Google). Custo médio: ~R$6,78/mês para o volume atual de encartes.
+2. **Migração de Modelo (Urgente):** O modelo `gemini-3.1-flash-image-preview` tinha data de descontinuação em **25/06/2026**. Migramos proativamente para `gemini-3.1-flash-image` (GA) nos dois pontos de uso:
+   - `buscar_encarte_assai` (linha ~671 do `main.py`)
+   - `extrair_dados_imagem` (linha ~1273 do `main.py`)
+   - `gemini-3.1-flash-lite` mantido sem alterações (estável até 05/2027)
+3. **Resolução do Faturamento:** Pagamento do débito reestabelecido pelo usuário. O Google Cloud impõe um mínimo de **R$40** para pagamento manual via cartão ou PIX, mas as opções exploradas foram:
+   - Mastercard ••••9435 (principal, recusada por saldo insuficiente)
+   - Inter Virtual ••••1274 (alternativa disponível na conta)
+   - PIX (disponível como método de pagamento no Google Cloud BR)
+4. **Deploy Concluído:** Após reativação do faturamento, todas as **11 funções** foram reamplantadas com sucesso:
+   - `extrair_dados_encarte`, `extrair_dados_imagem`, `atualizar_ofertas`, `get_status_extracao`, `buscar_encarte_atacadao`, `get_ofertas_do_dia`, `buscar_encarte_assai`, `buscar_encarte_mateus`, `buscar_encarte_economico`, `buscar_encarte_guerreirao`, `limpar_ofertas_expiradas`
+5. **Firebase CLI Atualizado:** Versão `15.17.0` → `15.19.1` via `npm install -g firebase-tools`. Avisos de `EBADENGINE` (Node.js v20 vs exigência de v22 de algumas dependências internas) são não-bloqueantes.
+
+**Modelos Gemini em uso após a sessão:**
+
+| Função | Modelo | Status |
+|--------|--------|--------|
+| `buscar_encarte_assai` | `gemini-3.1-flash-image` | ✅ GA (estável) |
+| `extrair_dados_imagem` | `gemini-3.1-flash-image` | ✅ GA (estável) |
+| `extrair_dados_encarte` | `gemini-3.1-flash-lite` | ✅ Estável até 05/2027 |
+
+**Lição Aprendida:** Configurar alertas de faturamento no Google Cloud Console (`Orçamentos e Alertas`) para ser notificado ao atingir R$10 de consumo, evitando suspensão do serviço.
+
+**Status Atual:** Sistema 100% operacional. Todas as funções deployadas na nuvem com modelos atualizados e sem débitos pendentes.
+
+---
+
+*Última atualização: 07/06/2026 — Sessão 20: Migração de Modelos Gemini, Resolução de Faturamento e Deploy Completo.*
