@@ -1,24 +1,82 @@
-# 🛒 Bem-vindo à Wiki do Veja o Preço
+# 🛒 Veja o Preço — Wiki Oficial
 
-Este portal é o "Cérebro" do projeto. Aqui você encontra desde a fundamentação teórica até os comandos práticos para operar o sistema.
+<div align="center">
+
+![Veja o Preço Banner](https://raw.githubusercontent.com/jplima30/veja-o-preco-backend/main/docs/banner.png)
+
+**Backend inteligente para agregação de ofertas de supermercados de Belém e Ananindeua.**
+
+</div>
+
+---
+
+> [!NOTE]
+> O backend está atualmente na **Fase 5+ (Estável)**, operando com **Gemini 3.1** (`flash-image` GA + `flash-lite`), **WriteBatch (Firestore)**, **Blindagem de Categorias** e **11 Cloud Functions** deployadas em produção.
 
 ---
 
-## 🏗️ Fundamentos e Arquitetura
-- **[[Arquitetura]]**: Visão geral do ecossistema e histórico de sessões.
-- **[[Arquitetura-Firestore]]**: Modelagem do banco de dados e estratégias de persistência.
-- **[[Explicação-Técnica]]**: Como os robôs e as I.A.s trabalham em harmonia.
+## 🗺️ Navegação da Wiki
 
-## 💻 Guia do Desenvolvedor
-- **[[Contrato-de-Dados]]**: O formato JSON obrigatório para integração com o App iOS.
-- **[[Operacao-Local]]**: Comandos "Copy & Paste" para rodar o robô e a triagem.
-- **[[Supermercados]]**: Mapeamento das redes e métodos de extração.
+### 🏗️ Fundamentos e Arquitetura
 
-## 📊 Status do Projeto
-- **[[Checklist-de-Implementacao]]**: Acompanhe o progresso em tempo real (Fases 1 a 7).
+| Página | O que você encontra |
+|---|---|
+| **[[Arquitetura]]** | Visão geral do ecossistema, histórico de sessões e decisões de design |
+| **[[Arquitetura-Firestore]]** | Modelagem do banco de dados e estratégias de persistência e deduplicação |
+| **[[Explicação-Técnica]]** | Como os robôs e as I.A.s trabalham em harmonia para extrair dados |
+
+### 💻 Guia do Desenvolvedor
+
+| Página | O que você encontra |
+|---|---|
+| **[[Contrato-de-Dados]]** | Formato JSON obrigatório para integração com o App iOS |
+| **[[Operacao-Local]]** | Comandos "Copy & Paste" para rodar o robô e a triagem |
+| **[[Supermercados]]** | Mapeamento das redes integradas e métodos de extração |
+
+### 📊 Status do Projeto
+
+| Página | O que você encontra |
+|---|---|
+| **[[Checklist-de-Implementacao]]** | Progresso em tempo real das Fases 1 a 7 |
 
 ---
-> [!TIP]
-> O backend está atualmente na **Fase 5+ (Estável)**, operando com modelos **Gemini 3.1** (`flash-image` GA + `flash-lite`), **WriteBatch (Firestore)**, **Blindagem de Categorias** e **11 Cloud Functions deployadas em produção**.
 
-*Última atualização: 07/06/2026*
+## ⚡ Início Rápido
+
+**Verificar ofertas no banco:**
+```bash
+python3 scripts/ver_ofertas_banco.py
+```
+
+**Deploy das Cloud Functions:**
+```bash
+firebase deploy --only functions
+```
+
+**Rodar o robô de triagem local:**
+```bash
+python3 scripts/triagem_visual.py
+```
+
+---
+
+## 🛒 Supermercados Integrados
+
+| Supermercado | Método | Status |
+|---|---|---|
+| Mix Mateus | API Oficial + Gemini PDF | ✅ Ativo |
+| Atacadão | API GraphQL Regionalizada | ✅ Ativo |
+| Seja Econômico | API VipCommerce | ✅ Ativo |
+| Guerreirão (AM/BR) | Scraping HTML + Vision AI | ✅ Ativo |
+| Assaí Atacadista | Playwright + Vision AI | ✅ Ativo |
+| Líder & Formosa | I.A. Multimodal (PDF) | ✅ Ativo |
+
+---
+
+<div align="center">
+
+**Desenvolvido com ❤️ e Antigravity (Google DeepMind)** 🦾🤖
+
+*Última atualização: 10/06/2026 · Belém do Pará, Brasil 🇧🇷*
+
+</div>
