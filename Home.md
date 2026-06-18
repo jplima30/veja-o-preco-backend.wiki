@@ -77,6 +77,6 @@ python3 scripts/triagem_visual.py
 
 **Desenvolvido com ❤️ e Antigravity (Google DeepMind)** 🦾🤖
 
-*Última atualização: 10/06/2026 · Belém do Pará, Brasil 🇧🇷*
+*Última atualização: 18/06/2026 · Belém do Pará, Brasil 🇧🇷*
 
 </div>
