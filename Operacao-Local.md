@@ -4,6 +4,18 @@ Este guia detalha como operar o ecossistema de coleta, triagem e validação do 
 
 ---
 
+## ⚡ ⚡ ENTRADA RÁPIDA: PAINEL DE CONTROLE UNIFICADO
+
+Para não precisar lembrar de nenhum comando individual ou ativar ambientes virtuais (`venvs`) manualmente, basta rodar o **Gerenciador Central** de qualquer terminal na raiz do projeto:
+
+```bash
+python3 scripts/gerenciador.py
+```
+
+O gerenciador abrirá uma interface de menu amigável separada por categorias e disparará automaticamente cada script no ambiente virtual correspondente!
+
+---
+
 ## 🏗️ 1. Ambientes Virtuais (Venvs)
 
 O projeto utiliza dois ambientes distintos. Ative-os quando quiser rodar comandos simples (ex: `python3 script.py`):
