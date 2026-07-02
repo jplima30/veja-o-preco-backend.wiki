@@ -43,6 +43,16 @@ Use estes comandos de **qualquer lugar**, sem precisar ativar nada. Eles já cha
 /Users/jplima/Documents/veja-o-preco-backend/functions/venv/bin/python3 /Users/jplima/Documents/veja-o-preco-backend/scripts/ver_ofertas_banco.py
 ```
 
+### 🔄 Mesclar Produtos Duplicados (Firestore)
+*   **Modo Automático (Varredura em Lote):**
+    ```bash
+    /Users/jplima/Documents/veja-o-preco-backend/functions/venv/bin/python3 /Users/jplima/Documents/veja-o-preco-backend/scripts/mesclar_produtos.py
+    ```
+*   **Modo Manual (União Cirúrgica):**
+    ```bash
+    /Users/jplima/Documents/veja-o-preco-backend/functions/venv/bin/python3 /Users/jplima/Documents/veja-o-preco-backend/scripts/mesclar_produtos.py --de ID_DUPLICADO --para ID_CORRETO
+    ```
+
 ---
 
 ## 🛠️ 3. Comandos para uso DENTRO do Venv
@@ -60,6 +70,7 @@ Se você já deu `source venv_triagem/bin/activate`, use estes comandos curtos:
 *   **Validar PDF Atacadão**: `python3 scripts/validador_atacadao.py`
 *   **Validar PDF Mateus**: `python3 scripts/validador_mateus.py`
 *   **Validar PDF Econômico**: `python3 scripts/validador_economico.py`
+*   **Mesclar Produtos**: `python3 scripts/mesclar_produtos.py [--de ID_DUPLICADO --para ID_CORRETO]`
 
 ---
 
