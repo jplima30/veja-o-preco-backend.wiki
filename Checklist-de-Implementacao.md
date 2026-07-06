@@ -136,6 +136,23 @@
 
 ---
 
+## Otimização & Qualidade de Dados — Julho 2026 (Sessões 33 a 36) ✅
+
+### Blacklist de Duplicatas & Popup Bypass
+- [x] Implementar coleção `/duplicatas_ignoradas` no Firestore para persistência de falsos positivos (Sessão 33)
+- [x] Atualizar assistente CLI para registrar e pular produtos ignorados permanentemente (Sessão 33)
+- [x] Implementar auto-concessão de permissões de geolocalização/notificações no Playwright (Sessão 34)
+- [x] Criar helper de controle de modais e overlays do Instagram (`tratar_popups_instagram`) (Sessão 34)
+
+### Normalização de Categorias & Auditoria com IA
+- [x] Desenvolver função `normalizar_categoria` em `main.py` com regex e exclusão de falsos (Sessão 35)
+- [x] Ajustar prompts de IA para extração de PDFs e Fotos com foco em 7 categorias padronizadas (Sessão 35)
+- [x] Criar script `reclassificar_categorias.py` e migrar 100% de produtos (1645) e ofertas (520) (Sessão 35)
+- [x] Criar ferramenta `auditar_categorias.py` para auditoria semântica interativa em lote via Gemini (Sessão 36)
+- [x] Integrar auditoria silenciosa no final do Cron Playwright e no menu do `gerenciador.py` (Sessão 36)
+
+---
+
 ## Fase 6 — App iOS (SwiftUI) ⚙️
 
 - [x] Conectar App ao Firestore (Coleção `ofertas`)
@@ -153,4 +170,4 @@
 
 ---
 
-*Última atualização: 07/06/2026 — Manutenção Sessão 20: Migração de Modelos Gemini, Faturamento Reestabelecido e Deploy Completo das 11 Funções.*
+*Última atualização: 06/07/2026 — Otimização & Qualidade de Dados: Assistente de auditoria de categorias, mesclador de duplicados, blacklist de falsos positivos e tratamentos do Playwright.*

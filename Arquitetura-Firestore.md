@@ -21,8 +21,8 @@ A separação entre Produto e Oferta é a decisão mais importante dessa fase. E
     - nome:         "Arroz Agulhinha Tio Urbano"
     - marca:        "Tio Urbano"
     - unidade:      "5kg"
-    - categoria:    "Mercearia"
-    - imagem_url:   "https://..." (da API, Open Food Facts ou ícone)
+    - categoria:    "ALIMENTOS" (Valores padrão: ALIMENTOS, CARNES, HORTIFRUTI, PADARIA, BEBIDAS, HIGIENE, LIMPEZA)
+    - imagem_url:   "https://..." (URL do Firebase Storage da imagem otimizada)
     - criado_em:    Timestamp
     - atualizado_em: Timestamp
 ```
@@ -43,7 +43,7 @@ A separação entre Produto e Oferta é a decisão mais importante dessa fase. E
     - preco:           20.25
     - preco_antigo:    24.90 (se disponível)
     - unidade:         "5kg"
-    - categoria:       "Mercearia"
+    - categoria:       "ALIMENTOS"
     - metodo:          "api_vipcommerce"
     - validade:        "2026-04-30" (ou null)
     - expira_em:       Timestamp (para o TTL automático)
@@ -71,6 +71,29 @@ A separação entre Produto e Oferta é a decisão mais importante dessa fase. E
 
 ---
 
+### Coleção 4: `/sinonimos` (Deduplicação de Cadastro)
+
+```
+/sinonimos/{doc_id_velho}
+    - id_correto: "arroz-tio-urbano-5kg" (ID unificado para redirecionamento)
+    - criado_em:  Timestamp
+```
+
+> **Regra de Ouro**: Registra produtos duplicados antigos que foram mesclados. Quando o fluxo de ingestão tenta salvar o ID antigo, a Cloud Function resolve o sinônimo e redireciona para a chave correta.
+
+---
+
+### Coleção 5: `/duplicatas_ignoradas` (Filtro de Falsos Positivos)
+
+```
+/duplicatas_ignoradas/{id_menor_vs_id_maior}
+    - criado_em: Timestamp
+```
+
+> **Regra de Ouro**: Evita que decisões do operador no Assistente Fuzzy (escolha `[3] Ignorar`) fiquem reaparecendo em futuras análises, blindando a vitrine com o histórico de falsos positivos desconsiderados.
+
+---
+
 ## 🔄 Fluxo de Upsert (Lógica Central)
 
 Este é o coração do sistema. Para cada produto extraído por qualquer scraper:
@@ -92,9 +115,9 @@ Este é o coração do sistema. Para cada produto extraído por qualquer scraper
 
 ---
 
-## 🖼️ Estratégia de Imagens (3 Camadas)
+## 🖼️ Estratégia de Imagens e Caching (Storage)
 
-Para garantir que todo produto tenha uma imagem na vitrine:
+Para garantir que todo produto tenha uma imagem otimizada de estúdio na vitrine e o app carregue instantaneamente:
 
 | Prioridade | Fonte | Quando usar |
 |:--- |:--- |:--- |
