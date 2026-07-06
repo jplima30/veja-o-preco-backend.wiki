@@ -43,20 +43,21 @@
 
 ## ⚡ Início Rápido
 
-**Verificar ofertas no banco:**
+**Abrir Painel de Controle (Recomendado):**
 ```bash
-python3 scripts/ver_ofertas_banco.py
+python3 scripts/gerenciador.py
 ```
 
-**Deploy das Cloud Functions:**
+**Deploy de todas as Cloud Functions:**
 ```bash
 firebase deploy --only functions
 ```
 
-**Rodar o robô de triagem local:**
+**Verificar ofertas ativas no Firestore:**
 ```bash
-python3 scripts/triagem_visual.py
+python3 scripts/ver_ofertas_banco.py
 ```
+
 
 ---
 
