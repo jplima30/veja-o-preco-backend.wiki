@@ -11,7 +11,7 @@
 ---
 
 > [!NOTE]
-> O backend está atualmente na **Fase 5+ (Estável)**, operando com **Gemini 3.1** (`flash-image` GA + `flash-lite`), **WriteBatch (Firestore)**, **Padronização de Categorias (7 abas)**, **Auditoria Inteligente (Gemini Lote)** e **11 Cloud Functions** deployadas em produção.
+> O backend está atualmente na **Fase 5+ (Estável)**, operando com **Gemini 3.1** (`flash-image` GA + `flash-lite`), **WriteBatch (Firestore)**, **Padronização de Categorias (9 abas)**, **Auditoria Inteligente (Gemini Lote)** e **11 Cloud Functions** deployadas em produção.
 
 ---
 
@@ -78,6 +78,6 @@ python3 scripts/ver_ofertas_banco.py
 
 **Desenvolvido com ❤️ e Antigravity (Google DeepMind)** 🦾🤖
 
-*Última atualização: 06/07/2026 · Belém do Pará, Brasil 🇧🇷*
+*Última atualização: 07/07/2026 · Belém do Pará, Brasil 🇧🇷*
 
 </div>
