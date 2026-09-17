@@ -1176,3 +1176,11 @@ O CRON da manhã (janela 10h) falhou em **9 Reels** — 6 do Líder (`@supermerc
    - O catálogo atingiu exatamente **567 de 567 ofertas vigentes com foto no Storage (100,00% de cobertura)**.
 4. **Validação:**
    - Sintaxe Python 100% validada via `python3 -m py_compile`.
+
+---
+
+**Sessão 78 (Higiene de logs do CRON - Issue #73)**
+
+**Data:** 17 de Setembro de 2026
+- Removidos logs legados `cron_playwright.log` / `cron_playwright_error.log`; fonte única passa a ser `cron_hoje.log` + arquivos por janela `cron_AAAA-MM-DD_10h|14h.log` gerados pelo `captura_visivel.command`.
+- Faxina semanal poda logs de janela com mais de 7 dias.
