@@ -1184,3 +1184,12 @@ O CRON da manhã (janela 10h) falhou em **9 Reels** — 6 do Líder (`@supermerc
 **Data:** 17 de Setembro de 2026
 - Removidos logs legados `cron_playwright.log` / `cron_playwright_error.log`; fonte única passa a ser `cron_hoje.log` + arquivos por janela `cron_AAAA-MM-DD_10h|14h.log` gerados pelo `captura_visivel.command`.
 - Faxina semanal poda logs de janela com mais de 7 dias.
+
+---
+
+**Sessão 79 (Recura da vitrine + antiduplicação - Issue #74)**
+
+**Data:** 25 a 28 de Setembro de 2026
+- Recura de imagens por categoria (Hortifruti, Bebidas + graves): packshots verificados, padrão 400x400, laudo em `auditoria_visual/AUDITORIA_IMAGENS/recura_2026-09-25.md`.
+- Fusões de produtos duplicados + limpeza de 62 ofertas duplicadas vigentes.
+- `extrair_dados_encarte` com antiduplicação (reaproveita oferta válida); visão renova expiração no acerto; faxina semanal varre duplicadas. Deploy executado.
