@@ -1193,3 +1193,11 @@ O CRON da manhã (janela 10h) falhou em **9 Reels** — 6 do Líder (`@supermerc
 - Recura de imagens por categoria (Hortifruti, Bebidas + graves): packshots verificados, padrão 400x400, laudo em `auditoria_visual/AUDITORIA_IMAGENS/recura_2026-09-25.md`.
 - Fusões de produtos duplicados + limpeza de 62 ofertas duplicadas vigentes.
 - `extrair_dados_encarte` com antiduplicação (reaproveita oferta válida); visão renova expiração no acerto; faxina semanal varre duplicadas. Deploy executado.
+
+---
+
+**Sessão 80 (Expiração de preço antigo + recura frios - Issue #75)**
+
+**Data:** 28 a 29 de Setembro de 2026
+- Preço novo expira preço antigo no mesmo produto+loja (visão + PDF batch); histórico preservado.
+- Recura frios levas 3-4 (16 imagens): 200x200 → 400x400 + 8 erradas graves trocadas por packshots oficiais. Deploy executado.
