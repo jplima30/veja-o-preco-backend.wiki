@@ -1201,3 +1201,9 @@ O CRON da manhã (janela 10h) falhou em **9 Reels** — 6 do Líder (`@supermerc
 **Data:** 28 a 29 de Setembro de 2026
 - Preço novo expira preço antigo no mesmo produto+loja (visão + PDF batch); histórico preservado.
 - Recura frios levas 3-4 (16 imagens): 200x200 → 400x400 + 8 erradas graves trocadas por packshots oficiais. Deploy executado.
+
+---
+
+**Sessão 84 (Banco unido #76)**
+
+Comparação entre queries: `salvar_produto_e_oferta` e o lote PDF consultam as lojas irmãs (`CADEIAS`, ex. mateus site + jaderlandia) — mesmo produto+preço válido na irmã é reaproveitado (carimba a loja em `supermercado_ids`, renova validade) em vez de duplicar. Apelidos do varejo (`ALIAS_TERMO`: C/→com, S/→sem) + tamanho grudado ("170g"→"170 g") na limpeza do nome; guardião de números da fusão inteligente aceita lado sem número com inclusão de palavras. Faxina Frios: Nutren, LC e Molico unidos.
