@@ -1,3 +1,5 @@
+> Referência vigente (01/10/2026): [[Estado-Atual]]. Planejamento e registros históricos abaixo devem ser interpretados à luz da implementação atual.
+
 # Plano de Arquitetura: Firestore (Fase 4)
 
 Este documento define a estrutura de dados, regras de negócio e fluxo de implementação para a persistência de dados no Cloud Firestore. É o blueprint da nossa próxima etapa de desenvolvimento.
@@ -46,7 +48,7 @@ A separação entre Produto e Oferta é a decisão mais importante dessa fase. E
     - categoria:       "ALIMENTOS"
     - metodo:          "api_vipcommerce"
     - validade:        "2026-04-30" (ou null)
-    - expira_em:       Timestamp (para o TTL automático)
+    - expira_em:       Timestamp (filtragem no app e limpeza agendada)
     - criado_em:       Timestamp
 ```
 
@@ -109,8 +111,7 @@ Este é o coração do sistema. Para cada produto extraído por qualquer scraper
 3. Criar novo documento em /ofertas com referência ao produto_id
 
 4. Definir "expira_em":
-   ├── Se a oferta tem validade → usar essa data
-   └── Se não tem → agora + 7 dias (TTL padrão)
+   └── Agora + 7 dias; validade textual não altera essa regra atual
 ```
 
 ---

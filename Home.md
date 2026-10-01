@@ -1,3 +1,5 @@
+> **Estado atual — 01/10/2026:** [[Estado-Atual]] reúne contrato, integração, limitações e validação da sincronização. Registros anteriores abaixo são históricos.
+
 # 🛒 Veja o Preço — Wiki Oficial
 
 <div align="center">
@@ -11,7 +13,7 @@
 ---
 
 > [!NOTE]
-> O backend está atualmente na **Fase 5+ (Estável)**, operando com **Gemini 3.1** (`flash-image` GA + `flash-lite`), **WriteBatch (Firestore)**, **Padronização de Categorias (9 abas)**, **Auditoria Inteligente (Gemini Lote)** e **11 Cloud Functions** deployadas em produção.
+> O backend está atualmente na **Fase 5+ (Estável)**, operando com **Gemini 3.1** (`gemini-3.1-flash-lite` via Vertex AI), **WriteBatch (Firestore)**, **Padronização de Categorias (9 abas)**, **Auditoria Inteligente (Gemini Lote)** e **11 Cloud Functions** deployadas em produção.
 
 ---
 
@@ -48,7 +50,7 @@
 python3 scripts/gerenciador.py
 ```
 
-**Deploy de todas as Cloud Functions:**
+**Deploy (somente após aprovação explícita conforme /fluxo):**
 ```bash
 firebase deploy --only functions
 ```

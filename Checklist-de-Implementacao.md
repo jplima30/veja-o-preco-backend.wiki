@@ -1,3 +1,5 @@
+> Referência vigente (01/10/2026): [[Estado-Atual]]. Checklist abaixo preserva entregas históricas; pendências atuais estão na referência vigente.
+
 # Checklist de Implementação — Todas as Fases
 
 > Fonte de verdade do progresso do projeto **Veja o Preço (Backend)**.

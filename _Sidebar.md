@@ -1,3 +1,4 @@
+- **[[Estado-Atual]]**
 ### 🏗️ Arquitetura e Visão
 - **[[Home]]**
 - **[[Arquitetura]]**

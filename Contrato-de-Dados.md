@@ -1,6 +1,12 @@
+> Referência vigente (01/10/2026): [Estado atual](Estado-Atual). Conteúdo histórico abaixo deve ser interpretado à luz dessa referência.
+
 # Contrato de Dados Unificado - Veja o Preço
 
 Este documento define o padrão obrigatório de resposta para **todas** as Cloud Functions do backend (Scrapers Diretos e Extração via I.A.). Isso garante que o App iOS receba dados consistentes independente da origem.
+
+> [!NOTE]
+> **Escopo deste contrato:** ele cobre a camada de **extração** (o que cada função de busca retorna: `produto`, `imagem`, ...).
+> A camada de **persistência no Firestore** usa chaves próprias (`produto_nome`, `imagem_url`, `supermercado_id`, `produto_id`) — ver `ARQUITETURA_FIRESTORE.md` — e é esse o schema que o App iOS consome (`OfertaItem` + `CodingKeys`).
 
 ## Estrutura de Resposta (JSON)
 
@@ -41,7 +47,7 @@ Toda função de busca de encarte deve retornar um objeto JSON com a seguinte es
       "produto": "Arroz Fazenda 5kg",
       "preco": 20.25,
       "unidade": "un",
-      "categoria": "ALIMENTOS",
+      "categoria": "Mercearia",
       "validade": "Válido até 22/04/2026"
     }
   ]
@@ -61,7 +67,7 @@ Toda função de busca de encarte deve retornar um objeto JSON com a seguinte es
       "produto": "Leite Ninho 400g",
       "preco": 15.90,
       "unidade": "un",
-      "categoria": "ALIMENTOS",
+      "categoria": "Mercearia",
       "validade": "Oferta de hoje"
     }
   ]
